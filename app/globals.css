@@ -1,15 +1,9 @@
 @import "tailwindcss";
 
+/* Light/Dark colors */
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +13,66 @@
   }
 }
 
+/* ============================
+   Mabry Pro Fonts
+   ============================ */
+@font-face {
+  font-family: "Mabry Pro";
+  src: url("/fonts/MabryPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mabry Pro";
+  src: url("/fonts/MabryPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mabry Pro";
+  src: url("/fonts/MabryPro-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mabry Pro";
+  src: url("/fonts/MabryPro-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ============================
+   Tailwind Theme Overrides
+   ============================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Use Mabry Pro as default sans */
+  --font-sans: "Mabry Pro", sans-serif;
+
+  /* Keep mono if needed */
+  --font-mono: var(--font-geist-mono);
+
+    --font-press: "Press Start 2P", cursive;
+}
+
+/* ============================
+   Base Styles
+   ============================ */
+   html {
+  scroll-behavior: smooth;
+}
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+
 }
